@@ -1,0 +1,158 @@
+# Host `pcdesktop`: future installation on physical PC (Intel i7-7700K + NVIDIA RTX 5060 + NVMe LUKS2)
+{
+  config,
+  inputs,
+  ...
+}: let
+  user = config.meta.user;
+in {
+  flake.nixosConfigurations.pcdesktop = inputs.nixpkgs.lib.nixosSystem {
+    modules = [
+      config.nixos.desktop
+      inputs.nixos-hardware.nixosModules.common-pc
+      inputs.nixos-hardware.nixosModules.common-pc-ssd
+      inputs.nixos-hardware.nixosModules.common-cpu-intel-cpu-only
+      "${inputs.nixos-hardware}/common/gpu/nvidia/blackwell"
+      (
+        {pkgs, ...}: {
+          # --- Networking ---
+          networking.hostName = "pcdesktop";
+
+          # --- Development ---
+          dev.docker.enable = true;
+
+          # --- Performance tuning ---
+          tuning = {
+            rebar.enable = true;
+            tmpfs.enable = true;
+            zram.enable = true;
+          };
+
+          # --- Storage (500 GB NVMe with UEFI + LUKS2; leaves 2 TB /dev/sda untouched) ---
+          storage = {
+            device = "/dev/nvme0n1";
+            luks.enable = true;
+            rootMountOptions = [
+              "noatime"
+              "commit=60"
+            ];
+          };
+
+          # --- Boot and kernel ---
+          boot = {
+            loader.systemd-boot = {
+              configurationLimit = 10;
+              memtest86.enable = true;
+            };
+
+            # Early KMS on NVIDIA so the stage-1 LUKS2 passphrase prompt renders at native resolution
+            initrd.kernelModules = [
+              "nvidia"
+              "nvidia_modeset"
+              "nvidia_uvm"
+              "nvidia_drm"
+            ];
+
+            kernelModules = [
+              "kvm-intel"
+              "drivetemp" # Expose SATA drive temperatures via kernel hwmon (`sensors`)
+            ];
+
+            blacklistedKernelModules = [
+              "nct6775" # ASUS Z270 ACPI (\_GPE.HWM) reserves Super I/O 0x290-0x299
+              "iTCO_wdt" # Disable Intel TCO hardware watchdog to avoid shutdown hangs
+              "iTCO_vendor_support"
+              "kvm_amd" # Silence harmless AMD KVM probe error on Intel CPU
+            ];
+
+            kernelParams = [
+              "quiet"
+              "splash"
+              "nvidia_drm.fbdev=1"
+              "nowatchdog"
+              "intel_iommu=on"
+              "iommu=pt"
+            ];
+
+            # Save VRAM in RAM (/tmp tmpfs) on suspend and disable aggressive Intel AX200 Wi-Fi power saving
+            extraModprobeConfig = ''
+              options nvidia NVreg_TemporaryFilePath=/tmp
+              options iwlwifi power_save=0 fw_restart=0
+              options iwlmvm power_scheme=1
+            '';
+          };
+
+          # --- Hardware ---
+          hardware = {
+            graphics = {
+              enable = true;
+              enable32Bit = true;
+            };
+            i2c.enable = true;
+            keyboard.qmk.enable = true;
+            nvidia.powerManagement.enable = true;
+            logitech.wireless.enable = true;
+          };
+
+          # --- Services ---
+          services = {
+            printing = {
+              enable = true;
+              cups-pdf = {
+                enable = true;
+                instances.pdf.settings.Out = "\${HOME}/PDF";
+              };
+              drivers = [
+                pkgs.brlaser # Open-source CUPS driver for monochrome Brother laser printers
+              ];
+            };
+            pcscd.enable = true;
+            lact.enable = true;
+            smartd.enable = true;
+          };
+
+          # --- Systemd (disable suspend and hibernation on desktop PC; also hides Suspend in GNOME menu) ---
+          systemd.sleep.settings.Sleep = {
+            AllowSuspend = "no";
+            AllowHibernation = "no";
+            AllowHybridSleep = "no";
+            AllowSuspendThenHibernate = "no";
+          };
+
+          # --- Programs ---
+          programs = {
+            solaar.enable = true;
+            virt-manager.enable = true;
+          };
+
+          # --- Virtualization (KVM via libvirtd; VirtualBox is also inherited from `desktop` via `kvm.enable_virt_at_load=0`) ---
+          virtualisation.libvirtd.enable = true;
+
+          # --- Users ---
+          users.users.${user.username}.extraGroups = [
+            "libvirtd"
+            "i2c"
+            "lp"
+            "scanner"
+            "dialout"
+          ];
+
+          # --- System packages ---
+          environment.systemPackages = with pkgs; [
+            android-tools # ADB and Fastboot tools for debugging Android devices
+            nvme-cli # Management, health, and inspection for NVMe SSDs
+            smartmontools # S.M.A.R.T. monitoring and diagnostics for HDDs and SSDs
+            lm_sensors # Temperature, voltage, and fan sensor readings
+            i2c-tools # Diagnostic tools for motherboard and RAM SMBus/I2C buses
+            lshw # Detailed inventory of the machine's physical hardware
+            libva-utils # vainfo utility to verify hardware video acceleration (VA-API)
+            glmark2 # Benchmark for testing OpenGL performance and functionality
+            vkmark # Benchmark for testing Vulkan performance and functionality
+            memtester # Utility to test RAM stability and errors
+            efibootmgr # Management of UEFI boot entries in motherboard NVRAM
+          ];
+        }
+      )
+    ];
+  };
+}

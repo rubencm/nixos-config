@@ -1,0 +1,26 @@
+name: Update flake.lock
+
+on:
+  schedule:
+    # Weekly on Mondays at 05:00 UTC (picks up Sunday's weekly nix-index-database build + nixos-26.11 updates)
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+
+jobs:
+  update-lockfile:
+    name: Update flake.lock and open PR
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@main
+
+      - name: Update flake.lock
+        uses: DeterminateSystems/update-flake-lock@main
+        with:
+          pr-title: "chore(flake): weekly flake.lock update"

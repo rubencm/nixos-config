@@ -1,0 +1,40 @@
+name: NixOS Flake Check
+
+on:
+  push:
+    branches:
+      - master
+      - main
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  evaluate:
+    name: Evaluate flake and hosts
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@main
+
+      - name: Check Nix formatting (alejandra)
+        run: nix fmt -- --check .
+
+      - name: Check unused Nix code (deadnix)
+        run: nix run --inputs-from . nixpkgs#deadnix -- --fail .
+
+      - name: Check Nix lints (statix)
+        run: nix run --inputs-from . nixpkgs#statix -- check .
+
+      - name: Check flake outputs
+        run: nix flake check --no-build
+
+      - name: Evaluate all NixOS host configurations dynamically
+        run: |
+          hosts="$(nix eval --raw .#nixosConfigurations --apply 'h: builtins.concatStringsSep " " (builtins.attrNames h)')"
+          for host in $hosts; do
+            echo "==> Evaluating nixosConfigurations.${host}..."
+            nix eval ".#nixosConfigurations.${host}.config.system.build.toplevel.drvPath"
+          done
