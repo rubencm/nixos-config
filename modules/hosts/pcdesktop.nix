@@ -104,8 +104,28 @@ in {
               ];
             };
             pcscd.enable = true;
-            lact.enable = true;
             smartd.enable = true;
+
+            # LACT GPU control daemon with MSI RTX 5060 overclock (+180 MHz core, +2000 MHz VRAM)
+            lact = {
+              enable = true;
+              settings = {
+                version = 7;
+                daemon = {
+                  log_level = "info";
+                  admin_group = "wheel";
+                  disable_clocks_cleanup = false;
+                };
+                apply_settings_timer = 5;
+                gpus."10DE:2D05-1462:5371-0000:01:00.0" = {
+                  fan_control_enabled = false;
+                  gpu_clock_offsets."0" = 180;
+                  mem_clock_offsets."0" = 2000;
+                };
+                current_profile = null;
+                auto_switch_profiles = false;
+              };
+            };
           };
 
           # --- Systemd (disable suspend and hibernation on desktop PC; also hides Suspend in GNOME menu) ---
