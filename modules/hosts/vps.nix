@@ -19,11 +19,7 @@
             (modulesPath + "/profiles/qemu-guest.nix")
           ];
 
-          # --- Containers ---
-          dev.docker = {
-            enable = true;
-            autoPrune.enable = true;
-          };
+          # --- Containers (`vm.docker` and `vm.docker.autoPrune` are inherited from `base.nix`) ---
           virtualisation.docker.enableOnBoot = true;
 
           # --- Networking and firewall ---

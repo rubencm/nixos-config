@@ -1,15 +1,15 @@
-# Feature `dev/docker-autoprune`: scheduled daily cleanup of unused Docker images, containers, and volumes
+# Feature `vm/docker-autoprune`: scheduled daily cleanup of unused Docker images, containers, and volumes
 {...}: {
   nixos.base = {
     config,
     lib,
     ...
   }: let
-    cfg = config.dev.docker.autoPrune;
+    cfg = config.vm.docker.autoPrune;
   in {
-    options.dev.docker.autoPrune.enable = lib.mkEnableOption "scheduled daily pruning of unused Docker images, containers, and volumes";
+    options.vm.docker.autoPrune.enable = lib.mkEnableOption "scheduled daily pruning of unused Docker images, containers, and volumes";
 
-    config = lib.mkIf cfg.enable {
+    config = lib.mkIf (config.vm.docker.enable && cfg.enable) {
       # Automatically prune unused Docker images, containers, and volumes daily at 04:15
       # so automated image updates (e.g. Watchtower) do not fill up disk space.
       virtualisation.docker.autoPrune = {

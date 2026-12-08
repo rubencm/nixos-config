@@ -18,9 +18,6 @@ in {
           # --- Networking ---
           networking.hostName = "pcdesktop";
 
-          # --- Development ---
-          dev.docker.enable = true;
-
           # --- Performance tuning ---
           tuning = {
             rebar.enable = true;

@@ -1,4 +1,4 @@
-# Feature `dev/docker`: Docker daemon with log rotation, `docker` group, and `docker-compose`
+# Feature `vm/docker`: Docker daemon with log rotation, `docker` group, and `docker-compose`
 {config, ...}: let
   user = config.meta.user;
 in {
@@ -8,9 +8,9 @@ in {
     pkgs,
     ...
   }: let
-    cfg = config.dev.docker;
+    cfg = config.vm.docker;
   in {
-    options.dev.docker.enable = lib.mkEnableOption "Docker and docker-compose";
+    options.vm.docker.enable = lib.mkEnableOption "Docker and docker-compose";
 
     config = lib.mkIf cfg.enable {
       # --- Virtualization ---

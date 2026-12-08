@@ -14,9 +14,6 @@ in {
         # --- Networking ---
         networking.hostName = "vbox";
 
-        # --- Development ---
-        dev.docker.enable = true;
-
         # --- Storage (VirtualBox SATA disk with UEFI + ext4) ---
         storage.device = "/dev/sda";
 
