@@ -89,6 +89,31 @@ in {
             keyboard.qmk.enable = true;
             nvidia.powerManagement.enable = true;
             logitech.wireless.enable = true;
+
+            # Declarative network CUPS queue for Brother DCP-L2530DW (uses `brlaser` L2537DW/L2530DW family PPD)
+            printers.ensurePrinters = [
+              {
+                name = "Brother-DCP-L2530DW";
+                description = "Brother DCP-L2530DW";
+                deviceUri = "lpd://192.168.0.116:515/PASSTHRU";
+                model = "drv:///brlaser.drv/brl2537d.ppd";
+                ppdOptions = {
+                  PageSize = "A4";
+                };
+              }
+            ];
+
+            # Declarative network SANE scanner for Brother DCP-L2530DW (uncomment to enable)
+            # sane = {
+            #   enable = true;
+            #   brscan4 = {
+            #     enable = true;
+            #     netDevices.brother = {
+            #       model = "DCP-L2530DW";
+            #       ip = "192.168.0.116";
+            #     };
+            #   };
+            # };
           };
 
           # --- Services ---
@@ -167,6 +192,7 @@ in {
             vkmark # Benchmark for testing Vulkan performance and functionality
             memtester # Utility to test RAM stability and errors
             efibootmgr # Management of UEFI boot entries in motherboard NVRAM
+            # simple-scan # GNOME Document Scanner GUI for SANE (uncomment together with `hardware.sane`)
           ];
         }
       )
