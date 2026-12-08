@@ -111,6 +111,7 @@ in {
       noto-fonts-color-emoji # Google Noto color emojis
       nerd-fonts.symbols-only # Nerd Fonts icons and glyphs for the terminal
       corefonts # Classic Microsoft fonts (Arial, Times New Roman, Courier, etc.)
+      # vista-fonts # Microsoft Windows Vista fonts (Calibri, Cambria, Candara, Consolas, Constantia, Corbel)
     ];
   };
 
