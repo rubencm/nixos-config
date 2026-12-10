@@ -41,6 +41,7 @@ in {
     # --- Development ---
     dev = {
       antigravity.enable = lib.mkDefault true;
+      intellij.enable = lib.mkDefault false;
       meld.enable = lib.mkDefault true;
       php.enable = lib.mkDefault true;
     };
