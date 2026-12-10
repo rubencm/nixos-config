@@ -93,21 +93,6 @@ in {
         # --- Filesystems ---
         ntfs3g # Read/write support for NTFS partitions
         nfs-utils # Client and utilities for mounting NFS network shares
-
-        # --- Files and compression ---
-        ncdu # Interactive disk usage analyzer by directory
-        tree # Display directory and file structure as a tree
-        unrar # Extractor for RAR compressed archives
-        unzip # Extractor for ZIP compressed archives
-        zip # Compressor for ZIP archives
-        xz # Compressor and decompressor for .xz / .tar.xz files
-        p7zip # 7-Zip (7z) utility for compressing and extracting multiple formats
-        zstd # Fast Zstandard compression tool
-
-        # --- Networking ---
-        bind # DNS query and diagnostic utilities (dig, nslookup, host)
-        (lib.lowPrio inetutils) # Classic networking utilities (telnet, ftp, whois, ping)
-        nethogs # Network bandwidth usage monitor grouped by process
       ];
     };
   };

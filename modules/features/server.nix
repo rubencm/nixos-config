@@ -4,6 +4,21 @@
   user = config.meta.user;
 in {
   nixos.server = {lib, ...}: {
+    # --- Shell ---
+    shell = {
+      enable = lib.mkDefault true;
+      utils = {
+        enable = lib.mkDefault true;
+        tools = lib.mkDefault [
+          "htop"
+          "ncdu"
+          "tree"
+          "zstd"
+        ];
+      };
+      zsh.enable = lib.mkDefault true;
+    };
+
     # --- Headless timezone and minimal footprint ---
     time.timeZone = lib.mkDefault "UTC";
 

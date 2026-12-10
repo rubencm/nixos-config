@@ -8,6 +8,13 @@ in {
     pkgs,
     ...
   }: {
+    # --- Shell ---
+    shell = {
+      enable = lib.mkDefault true;
+      utils.enable = lib.mkDefault true;
+      zsh.enable = lib.mkDefault true;
+    };
+
     # --- Desktop environment ---
     desktop = {
       gnome.enable = lib.mkDefault true;
