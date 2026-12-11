@@ -46,6 +46,10 @@ in {
 
         # --- GNOME packages and extensions ---
         environment = {
+          # Let Nautilus load extensions (e.g. gnome-terminal's "Open in Terminal");
+          # upstream only sets this when `services.gnome.core-apps.enable` is true
+          sessionVariables.NAUTILUS_4_EXTENSION_DIR = "${config.system.path}/lib/nautilus/extensions-4";
+
           gnome.excludePackages = with pkgs; [
             gnome-tour
             gnome-user-docs
@@ -190,6 +194,10 @@ in {
                 show-delete-permanently = true;
                 show-image-thumbnails = "always";
               };
+
+              # Show hidden files by default (Nautilus reads the GTK4 file-chooser key; GTK3 dialogs read the legacy one)
+              "org/gtk/gtk4/settings/file-chooser".show-hidden = true;
+              "org/gtk/settings/file-chooser".show-hidden = true;
 
               "org/gnome/gedit/preferences/editor" = {
                 insert-spaces = true;
