@@ -1,46 +1,17 @@
 # Vertical feature `minimal`: intermediate layer between `base` and `desktop` (GNOME).
-# Groups regional/console settings, nh, nix-index, Avahi mDNS, audio, and XDG directories that do not belong to a minimal base server.
+# Groups regional/console settings, Nix tooling (`shell.nix`), Avahi mDNS, audio, and XDG directories that do not belong to a minimal base server.
 {
-  config,
-  inputs,
-  ...
-}: let
-  user = config.meta.user;
-in {
   nixos.minimal = {
     lib,
     pkgs,
     ...
   }: {
-    imports = [
-      inputs.nix-index-database.nixosModules.default
-    ];
-
-    # Delegate periodic garbage collection to `programs.nh.clean` instead of `nix.gc`
-    nix.gc.automatic = false;
+    # Nix tooling: `nh` + scheduled cleanup, `nix-locate`, and `,` comma (`shell/nix.nix`)
+    shell.nix.enable = lib.mkDefault true;
 
     # --- Programs ---
-    programs = {
-      # Nix CLI helper (`nh os switch`, `nh search`, `nh clean all`) with automatic `nom` + `nvd` diffs
-      nh = {
-        enable = true;
-        flake = lib.mkDefault "${user.homeDirectory}/Desktop/repos/nixos-config";
-        clean = {
-          enable = true;
-          dates = "weekly";
-          extraArgs = "--keep 5 --keep-since 14d";
-        };
-      };
-
-      # Pre-built `nix-locate`, Zsh/Bash `command-not-found`, and `,` (comma) ephemeral runner
-      nix-index-database = {
-        enable = true;
-        comma.enable = true;
-      };
-
-      # Dynamic linker shim (`/lib64/ld-linux-x86-64.so.2`) for external prebuilt Linux binaries
-      nix-ld.enable = true;
-    };
+    # Dynamic linker shim (`/lib64/ld-linux-x86-64.so.2`) for external prebuilt Linux binaries
+    programs.nix-ld.enable = true;
 
     # --- Localization and console ---
     time.timeZone = "Europe/Madrid";
