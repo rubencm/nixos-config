@@ -77,6 +77,7 @@ in {
             ])
             ++ (with pkgs.gnomeExtensions; [
               appindicator # System tray icon support (AppIndicator)
+              blur-my-shell # Blur effect for the top panel, Overview, and app folders
               clipboard-indicator # Panel-integrated clipboard history
               dash-to-panel # Unified bottom taskbar for a classic desktop layout
               gtk4-desktop-icons-ng-ding # Desktop icons and files support
@@ -120,6 +121,7 @@ in {
               "org/gnome/shell" = {
                 enabled-extensions = [
                   "appindicatorsupport@rgcjonas.gmail.com"
+                  "blur-my-shell@aunetx"
                   "clipboard-indicator@tudmotu.com"
                   "dash-to-panel@jderose9.github.com"
                   "gtk4-ding@smedius.gitlab.com"
