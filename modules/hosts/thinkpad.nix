@@ -14,6 +14,7 @@
       {
         # --- Networking ---
         networking.hostName = "thinkpad";
+        network.tailscale.enable = true;
 
         # --- Storage (512 GB Toshiba M.2 SATA SSD with UEFI + LUKS2) ---
         storage = {
