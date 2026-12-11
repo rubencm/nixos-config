@@ -28,6 +28,12 @@ in {
         description = "Default Git email address.";
       };
 
+      gitSigningKey = lib.mkOption {
+        type = lib.types.str;
+        default = "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQC4x/2e5T97PHbuhnTTVmA8kqZ9NE9tppfMT4ewEez6GUQj+Fz20fCiIBNyB4lUnjHo/SX5Z8lp7EvN/uJBI3gG3SrGTRXzDcxqp8Ey12zjRSH40/hUSKsXzk9YL89p5WjNtAYpvTlyaGT/05o56Tp9jU9jIGGJ2qKo5oNaaojJmOy6jcHZs4zIY1kwaWD6v31QzPPaVrAgfCmpTzdpP6IlY2BowhQLadDaYRde/uJyHv+LxsNZLXupRPWxWUdiuGPlZrSwLPGXvreygPMkpWbsJ3qd5wEgsbCvDYu4+SwY+t6WVJ5j/KDSTaW6u0KVs9kOu4XNxyUXcgitVCrUPZSEvVpO6YZKNImn/KiCKJo1eY2CcFm6dA/wxSKrxyqFAZ1cAsk6xiYWOiafwJDj53ba3sRTrrAZzi4EVexrdKSX7v3xloi/sJcVVcAR++7zAQnrKinYtUm3vv6VbEVhEulzUjV+J5ifwYLKjYbf2BFqFbLCG7uNc5XNNL6ZYUVX8FWa9Qo1CokzT+rkr7FsqLBPvjjhqpsRvsbJyaQ7NfblFwVYHWVGR5ob+SGla5G8V/KQMlGWsegQ3Va61O8zZqhaj5WnvaRPcoVRurk2PbqBd4cYDct+A6yX1BJArwAOWKZCmwY0prRKnkq+1tWESlBezfiph89ju5AkrPX9/qHvcw==";
+        description = "Public SSH key used to sign Git commits (verified by comin before deploying).";
+      };
+
       homeDirectory = lib.mkOption {
         type = lib.types.str;
         default = "/home/${config.meta.user.username}";

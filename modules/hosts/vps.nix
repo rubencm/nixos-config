@@ -22,6 +22,9 @@
           # --- Containers (`vm.docker` and `vm.docker.autoPrune` are inherited from `server.nix`) ---
           virtualisation.docker.enableOnBoot = true;
 
+          # --- GitOps auto-deployment from `master` (signed commits only) ---
+          deploy.comin.enable = true;
+
           # --- Networking and firewall ---
           networking = {
             hostName = "vps";

@@ -38,3 +38,18 @@ jobs:
             echo "==> Evaluating nixosConfigurations.${host}..."
             nix eval ".#nixosConfigurations.${host}.config.system.build.toplevel.drvPath"
           done
+
+  build-vps:
+    # Full build of the auto-deployed host so comin never pulls a commit that fails to build
+    name: Build vps (comin target)
+    needs: evaluate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@main
+
+      - name: Build nixosConfigurations.vps
+        run: nix build --print-build-logs ".#nixosConfigurations.vps.config.system.build.toplevel"
