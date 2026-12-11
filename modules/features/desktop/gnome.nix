@@ -71,7 +71,7 @@ in {
               baobab # GNOME Disk Usage Analyzer
               gnome-terminal # Classic GNOME terminal emulator
               gnome-browser-connector # Connector to manage extensions from extensions.gnome.org
-              gedit # Lightweight GNOME text editor
+              gnome-text-editor # GNOME Text Editor
               file-roller # Graphical archive manager for GNOME/Nautilus
               ffmpegthumbnailer # Video thumbnail generator for Nautilus
             ])
@@ -199,9 +199,9 @@ in {
               "org/gtk/gtk4/settings/file-chooser".show-hidden = true;
               "org/gtk/settings/file-chooser".show-hidden = true;
 
-              "org/gnome/gedit/preferences/editor" = {
-                insert-spaces = true;
-                tabs-size = gvariant.mkUint32 2;
+              "org/gnome/TextEditor" = {
+                indent-style = "space";
+                tab-width = gvariant.mkUint32 2;
               };
 
               "org/gnome/shell/extensions/dash-to-panel" = {

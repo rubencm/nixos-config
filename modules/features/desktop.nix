@@ -102,7 +102,7 @@ in {
       "autovt@tty1".enable = false;
     };
 
-    # --- Spellchecking dictionaries (Spanish and English for LibreOffice, Apostrophe, and gedit) ---
+    # --- Spellchecking dictionaries (Spanish and English for LibreOffice, Apostrophe, and GNOME Text Editor) ---
     environment = {
       pathsToLink = ["/share/hyphen"];
       systemPackages = with pkgs; [
