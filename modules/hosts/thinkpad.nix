@@ -22,6 +22,36 @@
           luks.enable = true;
         };
 
+        # --- Backups (example; see README "Copias de seguridad con restic") ---
+        # TODO: set up the Samba share on the NAS, then fill in the real server/share and uncomment.
+        # restic has no SMB backend: the share is mounted on demand (automount) and used as a local path.
+        # Credentials stay outside the repo: /var/lib/restic/smb-credentials (chmod 600) with
+        #   username=<user>
+        #   password=<password>
+        # One-time: create /var/lib/restic/password, `nh os switch`, then `sudo restic-main init`.
+        # boot.supportedFilesystems = ["cifs"];
+        # fileSystems."/mnt/backups" = {
+        #   device = "//nas.lan/backups";
+        #   fsType = "cifs";
+        #   options = [
+        #     "credentials=/var/lib/restic/smb-credentials"
+        #     "uid=0"
+        #     "gid=0"
+        #     "file_mode=0600"
+        #     "dir_mode=0700"
+        #     "noauto"
+        #     "nofail"
+        #     "_netdev"
+        #     "x-systemd.automount"
+        #     "x-systemd.idle-timeout=10min"
+        #     "x-systemd.mount-timeout=30s"
+        #   ];
+        # };
+        # backup.restic = {
+        #   enable = true;
+        #   repository = "/mnt/backups/restic/thinkpad";
+        # };
+
         # --- Tuning (12 GB RAM: /tmp + Chrome cache in RAM, TLP, thermald, Zram) ---
         tuning = {
           laptop.enable = true;
