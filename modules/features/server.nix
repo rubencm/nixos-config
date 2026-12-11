@@ -19,6 +19,12 @@ in {
       zsh.enable = lib.mkDefault true;
     };
 
+    # --- Containers ---
+    vm.docker = {
+      enable = lib.mkDefault true;
+      autoPrune.enable = lib.mkDefault true;
+    };
+
     # --- Headless timezone and minimal footprint ---
     time.timeZone = lib.mkDefault "UTC";
 

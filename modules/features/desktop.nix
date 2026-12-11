@@ -53,8 +53,14 @@ in {
       php.enable = lib.mkDefault true;
     };
 
-    # --- Virtualization (disabled on host `vbox`) ---
-    vm.virtualbox.enable = lib.mkDefault true;
+    # --- Virtualization (disabled on host `vbox`) and containers ---
+    vm = {
+      virtualbox.enable = lib.mkDefault true;
+      docker = {
+        enable = lib.mkDefault true;
+        autoPrune.enable = lib.mkDefault true;
+      };
+    };
 
     # --- Games ---
     games.steam.enable = lib.mkDefault false;

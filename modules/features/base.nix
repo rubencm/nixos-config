@@ -13,16 +13,11 @@ in {
     pkgs,
     ...
   }: {
-    # --- Default system tuning and containers (overridable per host) ---
+    # --- Default system tuning (overridable per host) ---
     tuning = {
       bbr.enable = lib.mkDefault true;
       logs.enable = lib.mkDefault true;
       oomd.enable = lib.mkDefault true;
-    };
-
-    vm.docker = {
-      enable = lib.mkDefault true;
-      autoPrune.enable = lib.mkDefault true;
     };
 
     # --- Nix and nixpkgs ---
