@@ -13,6 +13,8 @@ in {
       enable = lib.mkDefault true;
       utils.enable = lib.mkDefault true;
       zsh.enable = lib.mkDefault true;
+      # Private dotfiles (live symlinks into ~/Dotfiles)
+      dotfiles.enable = lib.mkDefault true;
     };
 
     # --- Desktop environment ---
