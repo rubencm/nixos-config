@@ -77,7 +77,7 @@ in {
             ])
             ++ (with pkgs.gnomeExtensions; [
               appindicator # System tray icon support (AppIndicator)
-              blur-my-shell # Blur effect for the top panel, Overview, and app folders
+              # blur-my-shell # Blur effect for the top panel, Overview, and app folders (conflicts with Stylix theme)
               clipboard-indicator # Panel-integrated clipboard history
               dash-to-panel # Unified bottom taskbar for a classic desktop layout
               gtk4-desktop-icons-ng-ding # Desktop icons and files support
@@ -121,7 +121,7 @@ in {
               "org/gnome/shell" = {
                 enabled-extensions = [
                   "appindicatorsupport@rgcjonas.gmail.com"
-                  "blur-my-shell@aunetx"
+                  # "blur-my-shell@aunetx" # Disabled: conflicts with Stylix theme
                   "clipboard-indicator@tudmotu.com"
                   "dash-to-panel@jderose9.github.com"
                   "gtk4-ding@smedius.gitlab.com"
@@ -137,11 +137,10 @@ in {
                 ];
               };
 
-              # Note: `cursor-theme`, `cursor-size`, and `icon-theme` propagate to dconf automatically
-              # from `desktop/themes.nix` (`home.pointerCursor` and `gtk.iconTheme`).
+              # Note: `cursor-theme`, `cursor-size`, `icon-theme`, and `color-scheme` propagate to dconf
+              # automatically from `desktop/stylix.nix`.
               "org/gnome/desktop/interface" = {
                 clock-show-date = false;
-                color-scheme = "prefer-dark";
                 enable-hot-corners = false;
                 gtk-enable-primary-paste = false;
               };

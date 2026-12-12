@@ -1,4 +1,4 @@
-# Vertical feature `desktop`: graphical base (XKB, GDM + autologin, AppImage, fonts, and GTK)
+# Vertical feature `desktop`: graphical base (XKB, GDM + autologin, AppImage, and extra fonts)
 # and default feature switches for desktop machines.
 {config, ...}: let
   user = config.meta.user;
@@ -20,7 +20,7 @@ in {
     # --- Desktop environment ---
     desktop = {
       gnome.enable = lib.mkDefault true;
-      themes.enable = lib.mkDefault true;
+      stylix.enable = lib.mkDefault true;
     };
 
     # --- Browsers ---
@@ -70,13 +70,6 @@ in {
     # --- Utilities ---
     utils.gparted.enable = lib.mkDefault false;
 
-    # --- Qt dark theme matching GNOME Adwaita Dark (Qt5 + Qt6) ---
-    qt = {
-      enable = true;
-      platformTheme = "gnome";
-      style = "adwaita-dark";
-    };
-
     # --- Programs (dconf and AppImages) ---
     programs = {
       dconf.enable = true;
@@ -122,21 +115,11 @@ in {
       ];
     };
 
-    # --- Fonts ---
+    # --- Extra fonts (UI, monospace, and emoji fonts are managed by Stylix) ---
     fonts.packages = with pkgs; [
-      noto-fonts-color-emoji # Google Noto color emojis
-      nerd-fonts.symbols-only # Nerd Fonts icons and glyphs for the terminal
+      nerd-fonts.symbols-only # Fallback Nerd Fonts glyphs for non-patched fonts
       corefonts # Classic Microsoft fonts (Arial, Times New Roman, Courier, etc.)
       # vista-fonts # Microsoft Windows Vista fonts (Calibri, Cambria, Candara, Consolas, Constantia, Corbel)
     ];
-  };
-
-  home.desktop = {
-    # --- GTK ---
-    gtk = {
-      enable = true;
-      gtk3.extraConfig.gtk-application-prefer-dark-theme = 1;
-      gtk4.extraConfig.gtk-application-prefer-dark-theme = 1;
-    };
   };
 }
