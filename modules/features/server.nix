@@ -68,7 +68,7 @@ in {
       openssh = {
         enable = lib.mkDefault true;
         # Trust only declarative NixOS keys (`/etc/ssh/authorized_keys.d/%u`), ignoring mutable `~/.ssh/authorized_keys`
-        authorizedKeysFiles = lib.mkForce ["/etc/ssh/authorized_keys.d/%u"];
+        authorizedKeysInHomedir = lib.mkDefault false;
         settings = {
           AllowUsers = lib.mkDefault [user.username];
           PermitRootLogin = lib.mkDefault "no";

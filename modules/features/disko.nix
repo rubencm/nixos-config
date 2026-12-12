@@ -66,6 +66,7 @@
           systemd-boot = {
             enable = lib.mkDefault true;
             configurationLimit = lib.mkDefault 5;
+            consoleMode = lib.mkDefault "max";
           };
           efi.canTouchEfiVariables = lib.mkDefault true;
         }

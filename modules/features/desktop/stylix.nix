@@ -83,9 +83,12 @@ in {
         };
         icons = {
           enable = true;
-          package = pkgs.paper-icon-theme;
-          dark = "Paper";
-          light = "Paper";
+          package = pkgs.fluent-icon-theme;
+          dark = "Fluent-dark";
+          light = "Fluent-light";
+          # package = pkgs.tela-icon-theme;
+          # dark = "Tela-dark";
+          # light = "Tela-light";
         };
 
         # --- Transparency (where the target supports it) ---

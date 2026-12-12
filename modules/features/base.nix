@@ -62,7 +62,18 @@ in {
       };
     };
 
-    systemd.services.NetworkManager-wait-online.enable = lib.mkIf config.networking.networkmanager.enable false;
+    systemd = {
+      # Wipe leftover Nix build directories at boot after a crash or power loss
+      tmpfiles.rules = [
+        "D! /nix/var/nix/builds 0755 root root -"
+      ];
+
+      services = {
+        NetworkManager-wait-online.enable = lib.mkIf config.networking.networkmanager.enable false;
+        # Retry `nix-gc` if it fails due to an active build/lock instead of waiting another week
+        nix-gc.serviceConfig.Restart = lib.mkDefault "on-failure";
+      };
+    };
 
     services.resolved.enable = true;
 
@@ -83,6 +94,7 @@ in {
       extraGroups = [
         "wheel"
         "networkmanager"
+        "disk"
       ];
       openssh.authorizedKeys.keys = user.sshKeys;
     };

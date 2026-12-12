@@ -155,6 +155,7 @@ in {
         useGlobalPkgs = true;
         useUserPackages = true;
         backupFileExtension = "bak";
+        overwriteBackup = true;
         users.${user.username}.imports = [config.home.base];
       };
     };
