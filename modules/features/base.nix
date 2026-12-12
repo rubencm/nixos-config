@@ -100,8 +100,7 @@ in {
       '';
 
       systemPackages = with pkgs; [
-        pciutils # lspci
-        usbutils # lsusb
+        killall
         git
         nano
         # vim

@@ -5,9 +5,11 @@
   allTools = [
     "bat"
     "bind"
+    "bottom"
     "btop"
     "cloc"
     "delta"
+    "eza"
     "fastfetch"
     "fd"
     "file"
@@ -18,10 +20,12 @@
     "ncdu"
     "nethogs"
     "p7zip"
+    "pciutils"
     "ripgrep"
     "tree"
     "unrar"
     "unzip"
+    "usbutils"
     "xz"
     "yq"
     "zip"
@@ -64,7 +68,10 @@ in {
           # --- Networking ---
           ++ lib.optional (has "bind") pkgs.bind # DNS query and diagnostic utilities (dig, nslookup, host)
           ++ lib.optional (has "inetutils") (lib.lowPrio pkgs.inetutils) # Classic networking utilities (telnet, ftp, whois, ping)
-          ++ lib.optional (has "nethogs") pkgs.nethogs; # Network bandwidth usage monitor grouped by process
+          ++ lib.optional (has "nethogs") pkgs.nethogs # Network bandwidth usage monitor grouped by process
+          # --- Hardware ---
+          ++ lib.optional (has "pciutils") pkgs.pciutils # lspci
+          ++ lib.optional (has "usbutils") pkgs.usbutils; # lsusb
       })
 
       {
@@ -74,17 +81,27 @@ in {
           ...
         }:
           lib.mkIf cfg.enable {
-            home.packages =
-              lib.optional (has "cloc") pkgs.cloc # Count Lines of Code across programming languages
-              ++ lib.optional (has "yq") pkgs.yq-go; # Command-line YAML, JSON, XML, and TOML processor (yq)
+            home = {
+              packages =
+                lib.optional (has "cloc") pkgs.cloc # Count Lines of Code across programming languages
+                ++ lib.optional (has "yq") pkgs.yq-go; # Command-line YAML, JSON, XML, and TOML processor (yq)
+
+              shellAliases =
+                lib.optionalAttrs (has "bat") {cat = "bat";}
+                // lib.optionalAttrs (has "eza") {ls = "eza";}
+                // lib.optionalAttrs (has "fd") {find = "fd";}
+                // lib.optionalAttrs (has "ripgrep") {grep = "rg";};
+            };
 
             programs = {
               bat.enable = has "bat";
+              bottom.enable = has "bottom";
               btop.enable = has "btop";
               delta = {
                 enable = has "delta";
                 enableGitIntegration = has "delta";
               };
+              eza.enable = has "eza";
               # Unwrapped build avoids pulling ~160 MiB of optional GUI/image libraries onto headless servers
               fastfetch = {
                 enable = has "fastfetch";
@@ -92,7 +109,7 @@ in {
               };
               fd.enable = has "fd";
               fzf.enable = has "fzf";
-              htop.enable = has "htop";
+              htop.enable = has "htop"; # to be removed
               jq.enable = has "jq";
               ripgrep.enable = has "ripgrep";
               zoxide.enable = has "zoxide";
