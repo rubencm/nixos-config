@@ -52,6 +52,17 @@ in {
       };
     };
 
+    # --- Network sysctl hardening (ignore ICMP redirects, TIME-WAIT assassination protection) ---
+    boot.kernel.sysctl = {
+      "net.ipv4.conf.all.accept_redirects" = lib.mkDefault 0;
+      "net.ipv4.conf.default.accept_redirects" = lib.mkDefault 0;
+      "net.ipv4.conf.all.send_redirects" = lib.mkDefault 0;
+      "net.ipv4.conf.default.send_redirects" = lib.mkDefault 0;
+      "net.ipv6.conf.all.accept_redirects" = lib.mkDefault 0;
+      "net.ipv6.conf.default.accept_redirects" = lib.mkDefault 0;
+      "net.ipv4.tcp_rfc1337" = lib.mkDefault 1;
+    };
+
     # --- Hardened SSH and brute-force protection ---
     services = {
       openssh = {
