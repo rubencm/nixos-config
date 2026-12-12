@@ -43,10 +43,10 @@ in {
         overlays.enable = false;
 
         # --- Palette and wallpaper ---
-        # Alternatives to try: catppuccin-mocha, gruvbox-dark-medium, nord, dracula, solarized-light…
-        polarity = "dark";
-        base16Scheme = "${pkgs.base16-schemes}/share/themes/solarized-dark.yaml";
-        image = pkgs.nixos-artwork.wallpapers.nineish-solarized-dark.gnomeFilePath;
+        # Alternatives to try: solarized-dark, catppuccin-mocha, gruvbox-dark-medium, nord, dracula…
+        polarity = "light";
+        base16Scheme = "${pkgs.base16-schemes}/share/themes/emil.yaml";
+        image = pkgs.nixos-artwork.wallpapers.nineish.gnomeFilePath;
         imageScalingMode = "fill";
 
         # --- Fonts ---
