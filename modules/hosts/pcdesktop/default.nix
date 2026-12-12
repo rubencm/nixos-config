@@ -1,4 +1,4 @@
-# Host `pcdesktop`: future installation on physical PC (Intel i7-7700K + NVIDIA RTX 5060 + NVMe LUKS2)
+# Host `pcdesktop`: physical PC (Intel i7-7700K + NVIDIA RTX 5060 + NVMe LUKS2)
 {
   config,
   inputs,
@@ -219,8 +219,6 @@ in {
             i2c-tools # Diagnostic tools for motherboard and RAM SMBus/I2C buses
             lshw # Detailed inventory of the machine's physical hardware
             libva-utils # vainfo utility to verify hardware video acceleration (VA-API)
-            glmark2 # Benchmark for testing OpenGL performance and functionality
-            vkmark # Benchmark for testing Vulkan performance and functionality
             memtester # Utility to test RAM stability and errors
             efibootmgr # Management of UEFI boot entries in motherboard NVRAM
             # simple-scan # GNOME Document Scanner GUI for SANE (uncomment together with `hardware.sane`)

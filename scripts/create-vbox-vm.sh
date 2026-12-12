@@ -547,7 +547,7 @@ done
 
 # Eject the ISO, switch to Legacy BIOS if requested by the host (e.g. `vps`), and disable the temporary serial port
 VBoxManage storageattach "$VM_NAME" --storagectl "SATA" --port 1 --device 0 --type dvddrive --medium emptydrive
-if grep -Eq 'firmware[[:space:]]*=[[:space:]]*"bios"' "$REPO_DIR/modules/hosts/${FLAKE_HOST}.nix" 2>/dev/null; then
+if grep -REq --include='*.nix' 'firmware[[:space:]]*=[[:space:]]*"bios"' "$REPO_DIR/modules/hosts/${FLAKE_HOST}" "$REPO_DIR/modules/hosts/${FLAKE_HOST}.nix" 2>/dev/null; then
   VBoxManage modifyvm "$VM_NAME" --firmware=bios
 fi
 VBoxManage modifyvm "$VM_NAME" --uart1 off
