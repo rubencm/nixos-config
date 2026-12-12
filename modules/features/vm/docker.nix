@@ -1,4 +1,4 @@
-# Feature `vm/docker`: Docker daemon with log rotation, `docker` group, and `docker-compose`
+# Feature `vm/docker`: Docker daemon with log rotation, scheduled auto-prune, `docker` group, and `docker-compose`
 {config, ...}: let
   user = config.meta.user;
 in {
@@ -18,6 +18,14 @@ in {
       virtualisation.docker = {
         enable = true;
         enableOnBoot = lib.mkDefault false;
+        autoPrune = {
+          enable = lib.mkDefault true;
+          flags = lib.mkDefault [
+            "--all"
+            "--volumes"
+          ];
+          allVolumes.enable = lib.mkDefault true;
+        };
         daemon.settings = {
           "log-driver" = "local";
           "log-opts" = {

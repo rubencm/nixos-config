@@ -19,7 +19,7 @@
             (modulesPath + "/profiles/qemu-guest.nix")
           ];
 
-          # --- Containers (`vm.docker` and `vm.docker.autoPrune` are inherited from `server.nix`) ---
+          # --- Containers (`vm.docker` is inherited from `server.nix`) ---
           virtualisation.docker.enableOnBoot = true;
 
           # --- GitOps auto-deployment from `master` (signed commits only) ---

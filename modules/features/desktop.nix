@@ -58,10 +58,7 @@ in {
     # --- Virtualization (disabled on host `vbox`) and containers ---
     vm = {
       virtualbox.enable = lib.mkDefault true;
-      docker = {
-        enable = lib.mkDefault true;
-        autoPrune.enable = lib.mkDefault true;
-      };
+      docker.enable = lib.mkDefault true;
     };
 
     # --- Games ---
