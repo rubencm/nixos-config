@@ -89,7 +89,6 @@ in {
       {
         # --- User-level GNOME configuration in Home Manager ---
         home-manager.users.${user.username} = {
-          config,
           lib,
           pkgs,
           ...
@@ -107,12 +106,19 @@ in {
               '';
             };
 
+            # --- Nautilus sidebar bookmarks ---
+            # GNOME Files manages user-dir sidebar places via GTK bookmarks; pin Desktop and Downloads
+            gtk.gtk3.bookmarks = [
+              "file://${user.dirs.desktop}"
+              "file://${user.dirs.downloads}"
+            ];
+
             # --- Nautilus templates ---
             # Empty "New file" template for the Nautilus "New Document" menu
             # (real 0644 file instead of a /nix/store symlink to avoid read-only copies)
             home.activation.gnomeTemplates = lib.hm.dag.entryAfter ["writeBoundary"] ''
-              if [ ! -e "${config.home.homeDirectory}/Templates/New file" ]; then
-                run ${pkgs.coreutils}/bin/install -Dm644 /dev/null "${config.home.homeDirectory}/Templates/New file"
+              if [ ! -e "${user.dirs.templates}/New file" ]; then
+                run ${pkgs.coreutils}/bin/install -Dm644 /dev/null "${user.dirs.templates}/New file"
               fi
             '';
 

@@ -31,7 +31,7 @@ in {
         programs = {
           nh = {
             enable = true;
-            flake = lib.mkDefault "${user.homeDirectory}/Desktop/repos/nixos-config";
+            flake = lib.mkDefault user.dirs.nixosConfig;
             clean = {
               enable = true;
               dates = "weekly";

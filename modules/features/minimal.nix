@@ -1,6 +1,8 @@
 # Vertical feature `minimal`: intermediate layer between `base` and `desktop` (GNOME).
 # Groups regional/console settings, Nix tooling (`shell.nix`), Avahi mDNS, audio, and XDG directories that do not belong to a minimal base server.
-{
+{config, ...}: let
+  user = config.meta.user;
+in {
   nixos.minimal = {
     lib,
     pkgs,
@@ -68,19 +70,19 @@
     };
   };
 
-  home.minimal = {config, ...}: {
+  home.minimal = {
     # Custom XDG user directories matching ~/.config/user-dirs.dirs from Arch
     xdg.userDirs = {
       enable = true;
       createDirectories = true;
-      desktop = "${config.home.homeDirectory}/Desktop";
-      download = "${config.home.homeDirectory}/Downloads";
-      templates = "${config.home.homeDirectory}/Templates";
-      publicShare = "${config.home.homeDirectory}/Public";
-      documents = "${config.home.homeDirectory}";
-      music = "${config.home.homeDirectory}";
-      pictures = "${config.home.homeDirectory}";
-      videos = "${config.home.homeDirectory}";
+      desktop = user.dirs.desktop;
+      download = user.dirs.downloads;
+      templates = user.dirs.templates;
+      publicShare = user.dirs.public;
+      documents = user.homeDirectory;
+      music = user.homeDirectory;
+      pictures = user.homeDirectory;
+      videos = user.homeDirectory;
       projects = null;
     };
   };

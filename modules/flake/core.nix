@@ -40,6 +40,44 @@ in {
         description = "Home directory of the primary user.";
       };
 
+      dirs = {
+        desktop = lib.mkOption {
+          type = lib.types.str;
+          default = "${user.homeDirectory}/Desktop";
+          description = "User Desktop directory (XDG_DESKTOP_DIR).";
+        };
+
+        downloads = lib.mkOption {
+          type = lib.types.str;
+          default = "${user.homeDirectory}/Downloads";
+          description = "User Downloads directory (XDG_DOWNLOAD_DIR).";
+        };
+
+        templates = lib.mkOption {
+          type = lib.types.str;
+          default = "${user.homeDirectory}/Templates";
+          description = "User Templates directory (XDG_TEMPLATES_DIR).";
+        };
+
+        public = lib.mkOption {
+          type = lib.types.str;
+          default = "${user.homeDirectory}/Public";
+          description = "User Public share directory (XDG_PUBLICSHARE_DIR).";
+        };
+
+        dotfiles = lib.mkOption {
+          type = lib.types.str;
+          default = "${user.homeDirectory}/Dotfiles";
+          description = "Private dotfiles directory kept outside this public repository.";
+        };
+
+        nixosConfig = lib.mkOption {
+          type = lib.types.str;
+          default = "${user.dirs.desktop}/repos/nixos-config";
+          description = "Local checkout path of this NixOS configuration repository.";
+        };
+      };
+
       sshKeys = lib.mkOption {
         type = lib.types.listOf lib.types.str;
         default = [

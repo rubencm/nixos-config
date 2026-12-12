@@ -64,7 +64,7 @@ in {
           "${user.homeDirectory}/.local/share/Steam"
           "${user.homeDirectory}/VirtualBox VMs"
           "${user.homeDirectory}/.vagrant.d/boxes"
-          "${user.homeDirectory}/Downloads"
+          user.dirs.downloads
           # Rebuildable project artifacts
           "node_modules"
           ".venv"

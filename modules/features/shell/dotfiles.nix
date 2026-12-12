@@ -16,7 +16,7 @@ in {
 
       dir = lib.mkOption {
         type = lib.types.str;
-        default = "${user.homeDirectory}/Dotfiles";
+        default = user.dirs.dotfiles;
         description = "Private dotfiles directory (never inside this public repository).";
       };
 
