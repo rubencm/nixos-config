@@ -64,8 +64,8 @@ in {
             name = "BlexMono Nerd Font";
           };
           emoji = {
-            package = pkgs.noto-fonts-color-emoji;
-            name = "Noto Color Emoji";
+            package = pkgs.twitter-color-emoji;
+            name = "Twitter Color Emoji";
           };
           sizes = {
             applications = 11;
