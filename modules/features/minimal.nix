@@ -31,6 +31,18 @@ in {
 
     console.keyMap = "us";
 
+    # --- Networking ---
+    networking = {
+      modemmanager.enable = false;
+      networkmanager = {
+        enable = lib.mkDefault true;
+        wifi.backend = "iwd";
+        settings.connectivity.enabled = false;
+      };
+    };
+
+    systemd.services.NetworkManager-wait-online.enable = false;
+
     # --- Services ---
     services = {
       # Local network mDNS discovery (personal machines only, not public VPSes)

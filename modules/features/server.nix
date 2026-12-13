@@ -41,7 +41,6 @@ in {
 
     # --- Lightweight server networking and quiet firewall ---
     networking = {
-      networkmanager.enable = lib.mkForce false;
       useNetworkd = lib.mkDefault true;
 
       firewall = {

@@ -52,15 +52,7 @@ in {
     boot.tmp.cleanOnBoot = lib.mkDefault (!config.boot.tmp.useTmpfs);
 
     # --- Networking and services ---
-    networking = {
-      nftables.enable = true;
-      modemmanager.enable = false;
-      networkmanager = {
-        enable = true;
-        wifi.backend = "iwd";
-        settings.connectivity.enabled = false;
-      };
-    };
+    networking.nftables.enable = true;
 
     systemd = {
       # Wipe leftover Nix build directories at boot after a crash or power loss
@@ -68,11 +60,8 @@ in {
         "D! /nix/var/nix/builds 0755 root root -"
       ];
 
-      services = {
-        NetworkManager-wait-online.enable = lib.mkIf config.networking.networkmanager.enable false;
-        # Retry `nix-gc` if it fails due to an active build/lock instead of waiting another week
-        nix-gc.serviceConfig.Restart = lib.mkDefault "on-failure";
-      };
+      # Retry `nix-gc` if it fails due to an active build/lock instead of waiting another week
+      services.nix-gc.serviceConfig.Restart = lib.mkDefault "on-failure";
     };
 
     services.resolved.enable = true;
