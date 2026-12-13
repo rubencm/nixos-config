@@ -9,7 +9,7 @@ in {
       utils = {
         enable = lib.mkDefault true;
         tools = lib.mkDefault [
-          "htop"
+          "btop"
           "ncdu"
           "tree"
           "zstd"

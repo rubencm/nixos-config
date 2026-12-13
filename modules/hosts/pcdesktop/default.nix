@@ -111,10 +111,7 @@ in {
 
           # --- Hardware ---
           hardware = {
-            graphics = {
-              enable = true;
-              enable32Bit = true;
-            };
+            graphics.enable = true;
             i2c.enable = true;
             keyboard.qmk.enable = true;
             logitech.wireless.enable = true;

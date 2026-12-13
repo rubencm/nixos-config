@@ -14,7 +14,6 @@
     "fd"
     "file"
     "fzf"
-    "htop"
     "inetutils"
     "jq"
     "ncdu"
@@ -152,7 +151,6 @@ in {
                   options = lib.optional (has "eza") "--preview 'eza --tree --level=2 --color=always {}'";
                 };
               };
-              htop.enable = has "htop"; # to be removed
               jq.enable = has "jq";
               ripgrep = {
                 enable = has "ripgrep";

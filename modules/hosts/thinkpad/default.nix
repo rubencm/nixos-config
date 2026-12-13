@@ -69,10 +69,7 @@
         };
 
         # --- Graphics (Intel HD Graphics 520: GuC + hybrid VP9 VA-API via skylake profile) ---
-        hardware.graphics = {
-          enable = true;
-          enable32Bit = true;
-        };
+        hardware.graphics.enable = true;
 
         # --- Services ---
         # Note: `fprintd` is intentionally disabled (`138a:0090` Validity VFS7500 is unsupported by upstream libfprint);
