@@ -102,9 +102,8 @@ in {
               "iommu=pt"
             ];
 
-            # Save VRAM in RAM (/tmp tmpfs) on suspend and disable aggressive Intel AX200 Wi-Fi power saving
+            # Disable aggressive Intel AX200 Wi-Fi power saving
             extraModprobeConfig = ''
-              options nvidia NVreg_TemporaryFilePath=/tmp
               options iwlwifi power_save=0 fw_restart=0
               options iwlmvm power_scheme=1
             '';
@@ -118,7 +117,6 @@ in {
             };
             i2c.enable = true;
             keyboard.qmk.enable = true;
-            nvidia.powerManagement.enable = true;
             logitech.wireless.enable = true;
 
             # Declarative network CUPS queue for Brother DCP-L2530DW (uses `brlaser` L2537DW/L2530DW family PPD)
