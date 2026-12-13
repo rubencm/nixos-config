@@ -1,4 +1,4 @@
-# Feature `shell/shell`: basic user shell environment (`~/.local/bin` PATH and Git configuration)
+# Feature `shell/git-config`: Git user identity, defaults, and SSH commit signing
 {config, ...}: let
   user = config.meta.user;
 in {
@@ -7,17 +7,12 @@ in {
     lib,
     ...
   }: let
-    cfg = config.shell;
+    cfg = config.shell.git-config;
   in {
-    options.shell.enable = lib.mkEnableOption "basic user shell PATH and Git configuration";
+    options.shell.git-config.enable = lib.mkEnableOption "Git user identity and SSH commit signing";
 
-    config.home-manager.users.${user.username} = {lib, ...}:
-      lib.mkIf cfg.enable {
-        # --- Home & XDG ---
-        home.sessionPath = [
-          "$HOME/.local/bin"
-        ];
-
+    config = lib.mkIf cfg.enable {
+      home-manager.users.${user.username} = {
         # --- Basic Git identity and SSH signing ---
         programs.git = {
           enable = true;
@@ -41,5 +36,6 @@ in {
           };
         };
       };
+    };
   };
 }

@@ -6,7 +6,6 @@ in {
   nixos.server = {lib, ...}: {
     # --- Shell ---
     shell = {
-      enable = lib.mkDefault true;
       utils = {
         enable = lib.mkDefault true;
         tools = lib.mkDefault [

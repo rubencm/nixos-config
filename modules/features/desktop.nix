@@ -10,7 +10,7 @@ in {
   }: {
     # --- Shell ---
     shell = {
-      enable = lib.mkDefault true;
+      git-config.enable = lib.mkDefault true;
       utils.enable = lib.mkDefault true;
       zsh.enable = lib.mkDefault true;
       # Private dotfiles (live symlinks into ~/Dotfiles)

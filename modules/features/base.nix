@@ -142,6 +142,9 @@ in {
       username = user.username;
       homeDirectory = user.homeDirectory;
       stateVersion = osConfig.system.stateVersion;
+      sessionPath = [
+        "$HOME/.local/bin"
+      ];
     };
 
     programs.home-manager.enable = true;
