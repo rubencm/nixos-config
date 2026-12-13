@@ -24,7 +24,6 @@ in {
             "--all"
             "--volumes"
           ];
-          allVolumes.enable = lib.mkDefault true;
         };
         daemon.settings = {
           "log-driver" = "local";
