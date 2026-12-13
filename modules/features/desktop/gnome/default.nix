@@ -1,4 +1,4 @@
-# Feature `desktop/gnome`: GNOME Wayland desktop environment, packages, extensions, and dconf settings
+# Feature `desktop/gnome`: GNOME Wayland desktop environment, core apps, services, and base dconf settings
 {config, ...}: let
   user = config.meta.user;
 in {
@@ -14,6 +14,9 @@ in {
 
     config = lib.mkMerge [
       (lib.mkIf cfg.enable {
+        # Enable Blur my Shell by default alongside GNOME (hosts can override with `false`)
+        desktop.gnome-blur.enable = lib.mkDefault true;
+
         # --- GNOME services ---
         services = {
           desktopManager.gnome.enable = true;
@@ -36,6 +39,9 @@ in {
           };
         };
 
+        # --- Keep GNOME login keyring password in sync when changing password with `passwd` ---
+        security.pam.services.passwd.enableGnomeKeyring = true;
+
         # --- GNOME programs and GDK-Pixbuf image loaders ---
         programs = {
           seahorse.enable = true;
@@ -44,7 +50,7 @@ in {
           ];
         };
 
-        # --- GNOME packages and extensions ---
+        # --- GNOME core apps ---
         environment = {
           # Let Nautilus load extensions (e.g. gnome-terminal's "Open in Terminal");
           # upstream only sets this when `services.gnome.core-apps.enable` is true
@@ -56,33 +62,24 @@ in {
             orca
           ];
 
-          systemPackages =
-            (with pkgs; [
-              nautilus # GNOME file manager (Files)
-              loupe # GNOME image viewer
-              papers # GNOME PDF and document viewer
-              gnome-calculator # GNOME calculator
-              gnome-disk-utility # GNOME Disks utility
-              gnome-system-monitor # GNOME system resource monitor
-              gnome-logs # GNOME systemd journal log viewer
-              gnome-characters # GNOME character and emoji map
-              gnome-font-viewer # GNOME font viewer
-              gnome-tweaks # GNOME Tweaks configuration tool
-              baobab # GNOME Disk Usage Analyzer
-              gnome-terminal # Classic GNOME terminal emulator
-              gnome-browser-connector # Connector to manage extensions from extensions.gnome.org
-              gnome-text-editor # GNOME Text Editor
-              file-roller # Graphical archive manager for GNOME/Nautilus
-              ffmpegthumbnailer # Video thumbnail generator for Nautilus
-            ])
-            ++ (with pkgs.gnomeExtensions; [
-              appindicator # System tray icon support (AppIndicator)
-              # blur-my-shell # Blur effect for the top panel, Overview, and app folders (conflicts with Stylix theme)
-              clipboard-indicator # Panel-integrated clipboard history
-              dash-to-panel # Unified bottom taskbar for a classic desktop layout
-              gtk4-desktop-icons-ng-ding # Desktop icons and files support
-              just-perfection # Fine-grained GNOME Shell UI and Quick Settings customization
-            ]);
+          systemPackages = with pkgs; [
+            nautilus # GNOME file manager (Files)
+            loupe # GNOME image viewer
+            papers # GNOME PDF and document viewer
+            gnome-calculator # GNOME calculator
+            gnome-disk-utility # GNOME Disks utility
+            gnome-system-monitor # GNOME system resource monitor
+            gnome-logs # GNOME systemd journal log viewer
+            gnome-characters # GNOME character and emoji map
+            gnome-font-viewer # GNOME font viewer
+            gnome-tweaks # GNOME Tweaks configuration tool
+            baobab # GNOME Disk Usage Analyzer
+            gnome-terminal # Classic GNOME terminal emulator
+            gnome-browser-connector # Connector to manage extensions from extensions.gnome.org
+            gnome-text-editor # GNOME Text Editor
+            file-roller # Graphical archive manager for GNOME/Nautilus
+            ffmpegthumbnailer # Video thumbnail generator for Nautilus
+          ];
         };
       })
 
@@ -124,27 +121,17 @@ in {
 
             # --- GNOME dconf (only overrides relative to defaults) ---
             dconf.settings = {
-              "org/gnome/shell" = {
-                enabled-extensions = [
-                  "appindicatorsupport@rgcjonas.gmail.com"
-                  # "blur-my-shell@aunetx" # Disabled: conflicts with Stylix theme
-                  "clipboard-indicator@tudmotu.com"
-                  "dash-to-panel@jderose9.github.com"
-                  "gtk4-ding@smedius.gitlab.com"
-                  "just-perfection-desktop@just-perfection"
-                ];
-              };
-
+              # Keyboard layout and XKB options (matches `services.xserver.xkb` in `desktop.nix`)
               "org/gnome/desktop/input-sources" = {
-                sources = [(gvariant.mkTuple ["xkb" "us+altgr-intl"])];
+                sources = [(gvariant.mkTuple ["xkb" "us+altgr-intl"])]; # US International with AltGr (no dead keys)
                 xkb-options = [
-                  "terminate:ctrl_alt_bksp"
-                  "lv3:ralt_switch"
+                  "terminate:ctrl_alt_bksp" # Allow Ctrl+Alt+Backspace to terminate the graphical session
+                  "lv3:ralt_switch" # Use Right Alt as the 3rd-level (AltGr) modifier
                 ];
               };
 
-              # Note: `cursor-theme`, `cursor-size`, `icon-theme`, and `color-scheme` propagate to dconf
-              # automatically from `desktop/stylix.nix`.
+              # Note: `cursor-theme`, `cursor-size`, `icon-theme`, `color-scheme`, and `accent-color`
+              # propagate to dconf automatically from `desktop/stylix/`.
               "org/gnome/desktop/interface" = {
                 clock-show-date = false;
                 enable-hot-corners = false;
@@ -209,39 +196,6 @@ in {
               "org/gnome/TextEditor" = {
                 indent-style = "space";
                 tab-width = gvariant.mkUint32 2;
-              };
-
-              "org/gnome/shell/extensions/dash-to-panel" = {
-                dot-color-dominant = true;
-                dot-size = 0;
-                focus-highlight-dominant = true;
-                focus-highlight-opacity = 50;
-                group-apps = false;
-                hide-overview-on-startup = true;
-                isolate-monitors = true;
-                isolate-workspaces = true;
-                middle-click-action = "QUIT";
-                scroll-icon-action = "NOTHING";
-                scroll-panel-action = "NOTHING";
-                status-icon-padding = 8;
-                taskbar-locked = true;
-                tray-padding = 8;
-              };
-
-              "org/gnome/shell/extensions/appindicator" = {
-                icon-contrast = 0.1;
-                icon-opacity = 255;
-                legacy-tray-enabled = false;
-              };
-
-              "org/gnome/shell/extensions/just-perfection" = {
-                quick-settings-airplane-mode = false;
-                quick-settings-dark-mode = false;
-                quick-settings-do-not-disturb = false;
-                quick-settings-night-light = false;
-                startup-status = 0; # Start directly on the desktop instead of the Overview
-                support-notifier-type = 0; # Disable release/donation notification popups
-                theme = true;
               };
             };
           };

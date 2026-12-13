@@ -240,6 +240,7 @@ VBoxManage modifyvm "$VM_NAME" \
   --mouse=usbtablet \
   --nic1=nat \
   --nic-type1=virtio \
+  --nat-pf1="ssh,tcp,127.0.0.1,2223,,22" \
   --audio-driver=default \
   --audio-controller=hda \
   --audio-enabled=on \
@@ -560,6 +561,7 @@ echo "=================================================================="
 echo " - User:             rubencm"
 echo " - Initial password: nixos  (you can change it with 'passwd')"
 echo " - Shared folder:    /media/nixos-config"
+echo " - SSH (key-only):   ssh -p 2223 rubencm@127.0.0.1"
 echo ""
 
 if [[ "$START_AFTER_INSTALL" == true ]]; then

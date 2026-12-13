@@ -1,5 +1,4 @@
-# Feature `desktop/stylix`: system-wide theming (GTK/libadwaita, GNOME Shell, Qt, GDM, console, boot,
-# fonts, cursor, icons, wallpaper, and supported apps) generated from a single base16 palette.
+# Feature `desktop/stylix`: core Stylix palette, wallpaper, fonts, cursor, icons, and opacity
 {
   config,
   inputs,
@@ -23,15 +22,7 @@ in {
     config = lib.mkIf cfg.enable {
       # On GNOME the NixOS Qt target already picks the `gnome` platform + Adwaita style from the palette;
       # the Home Manager Qt target only supports `qtct` and would warn, so leave Qt to the NixOS side.
-      home-manager.users.${user.username} = {
-        stylix.targets.qt.enable = false;
-
-        # Stylix's GNOME Shell theme loads through the User Themes extension; declare it so the
-        # Home Manager-managed `enabled-extensions` list (gnome.nix) does not drop it on rebuild
-        dconf.settings."org/gnome/shell".enabled-extensions = [
-          "user-theme@gnome-shell-extensions.gcampax.github.com"
-        ];
-      };
+      home-manager.users.${user.username}.stylix.targets.qt.enable = false;
 
       stylix = {
         enable = true;
@@ -45,8 +36,13 @@ in {
         # --- Palette and wallpaper ---
         # Alternatives to try: solarized-dark, catppuccin-mocha, gruvbox-dark-medium, nord, dracula…
         polarity = "light";
-        base16Scheme = "${pkgs.base16-schemes}/share/themes/emil.yaml";
-        image = pkgs.nixos-artwork.wallpapers.nineish.gnomeFilePath;
+        base16Scheme = "${pkgs.base16-schemes}/share/themes/ayu-light.yaml";
+        image =
+          (
+            if config.stylix.polarity == "dark"
+            then pkgs.nixos-artwork.wallpapers.nineish-dark-gray
+            else pkgs.nixos-artwork.wallpapers.nineish
+          ).gnomeFilePath;
         imageScalingMode = "fill";
 
         # --- Fonts ---

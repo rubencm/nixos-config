@@ -49,7 +49,11 @@
           tuning.zswap.enable = true;
 
           # --- Boot ---
-          boot.loader.grub.configurationLimit = 3;
+          boot = {
+            # Automatically expand the root partition and filesystem on boot if the VPS disk is resized in OVH
+            growPartition = true;
+            loader.grub.configurationLimit = 3;
+          };
 
           # --- Disk swap backing Zswap (2 GB RAM) ---
           swapDevices = [

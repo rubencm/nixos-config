@@ -76,6 +76,10 @@ in {
       };
     };
 
+    # --- XDG portals ---
+    # Route `xdg-open` through the desktop portal so AppImages and wrapped apps open links/files reliably
+    xdg.portal.xdgOpenUsePortal = true;
+
     # --- Services (XKB for Wayland/GDM and GDM with autologin) ---
     services = {
       xserver.xkb = {

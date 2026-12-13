@@ -14,6 +14,16 @@ in {
         # --- Networking ---
         networking.hostName = "vbox";
 
+        # --- SSH (localhost-only NAT port forward on 2223 -> 22, key-only) ---
+        services.openssh = {
+          enable = true;
+          openFirewall = true;
+          settings = {
+            PermitRootLogin = "no";
+            PasswordAuthentication = false;
+          };
+        };
+
         # --- Storage (VirtualBox SATA disk with UEFI + ext4) ---
         storage.device = "/dev/sda";
 
