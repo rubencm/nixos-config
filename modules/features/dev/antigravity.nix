@@ -5,22 +5,18 @@ in {
   nixos.base = {
     config,
     lib,
+    pkgs,
     ...
   }: let
     cfg = config.dev.antigravity;
   in {
     options.dev.antigravity.enable = lib.mkEnableOption "Google Antigravity CLI and Antigravity IDE";
 
-    config.home-manager.users.${user.username} = {
-      lib,
-      pkgs,
-      ...
-    }:
-      lib.mkIf cfg.enable {
-        home.packages = with pkgs; [
-          antigravity-cli # Google Antigravity agentic CLI companion (`agy`)
-          antigravity-ide # Google Antigravity agent-first IDE
-        ];
-      };
+    config = lib.mkIf cfg.enable {
+      home-manager.users.${user.username}.home.packages = with pkgs; [
+        antigravity-cli # Google Antigravity agentic CLI companion (`agy`)
+        antigravity-ide # Google Antigravity agent-first IDE
+      ];
+    };
   };
 }

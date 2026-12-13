@@ -131,12 +131,6 @@ in {
         default = {};
         description = "Intermediate Home Manager layer between `base` and `desktop` (XDG directories).";
       };
-
-      desktop = lib.mkOption {
-        type = lib.types.deferredModule;
-        default = {};
-        description = "Graphical Home Manager layer for desktop (`dconf` and GTK).";
-      };
     };
   };
 
@@ -168,7 +162,6 @@ in {
 
     nixos.desktop = {
       imports = [config.nixos.minimal];
-      home-manager.users.${user.username}.imports = [config.home.desktop];
     };
 
     nixos.server = {

@@ -5,21 +5,17 @@ in {
   nixos.base = {
     config,
     lib,
+    pkgs,
     ...
   }: let
     cfg = config.office.apostrophe;
   in {
     options.office.apostrophe.enable = lib.mkEnableOption "Apostrophe (Markdown editor)";
 
-    config.home-manager.users.${user.username} = {
-      lib,
-      pkgs,
-      ...
-    }:
-      lib.mkIf cfg.enable {
-        home.packages = with pkgs; [
-          apostrophe # Minimalist Markdown document editor for GNOME
-        ];
-      };
+    config = lib.mkIf cfg.enable {
+      home-manager.users.${user.username}.home.packages = with pkgs; [
+        apostrophe # Minimalist Markdown document editor for GNOME
+      ];
+    };
   };
 }

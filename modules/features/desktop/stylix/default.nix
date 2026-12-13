@@ -1,4 +1,4 @@
-# Feature `desktop/stylix`: core Stylix palette, wallpaper, fonts, cursor, icons, and opacity
+# Feature `desktop/stylix`: core Stylix palette, wallpaper, fonts, cursor, and icons
 {
   config,
   inputs,
@@ -85,14 +85,6 @@ in {
           # package = pkgs.tela-icon-theme;
           # dark = "Tela-dark";
           # light = "Tela-light";
-        };
-
-        # --- Transparency (where the target supports it) ---
-        opacity = {
-          applications = 1.0;
-          desktop = 1.0;
-          popups = 1.0;
-          terminal = 1.0;
         };
       };
     };

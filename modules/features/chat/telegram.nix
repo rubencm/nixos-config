@@ -5,21 +5,17 @@ in {
   nixos.base = {
     config,
     lib,
+    pkgs,
     ...
   }: let
     cfg = config.chat.telegram;
   in {
     options.chat.telegram.enable = lib.mkEnableOption "Telegram Desktop";
 
-    config.home-manager.users.${user.username} = {
-      lib,
-      pkgs,
-      ...
-    }:
-      lib.mkIf cfg.enable {
-        home.packages = with pkgs; [
-          telegram-desktop # Official Telegram Desktop messaging client
-        ];
-      };
+    config = lib.mkIf cfg.enable {
+      home-manager.users.${user.username}.home.packages = with pkgs; [
+        telegram-desktop # Official Telegram Desktop messaging client
+      ];
+    };
   };
 }

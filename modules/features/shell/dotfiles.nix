@@ -39,13 +39,13 @@ in {
       };
     };
 
-    config.home-manager.users.${user.username} = {
-      config,
-      lib,
-      pkgs,
-      ...
-    }:
-      lib.mkIf cfg.enable {
+    config = lib.mkIf cfg.enable {
+      home-manager.users.${user.username} = {
+        config,
+        lib,
+        pkgs,
+        ...
+      }: {
         home.file =
           lib.mapAttrs (_: source: {
             source = config.lib.file.mkOutOfStoreSymlink "${cfg.dir}/${source}";
@@ -60,5 +60,6 @@ in {
         # Zsh history lives in the private directory (no symlink: zsh saves it by writing a new file and renaming it)
         programs.zsh.history.path = "${cfg.dir}/zsh_history";
       };
+    };
   };
 }

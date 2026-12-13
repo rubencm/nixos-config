@@ -66,19 +66,11 @@ in {
     security.rtkit.enable = true;
 
     # --- Environment and packages ---
-    environment = {
-      # Prevent automatic recreation of XDG user directories on login
-      etc."xdg/user-dirs.conf".text = ''
-        enabled=False
-        filename_encoding=UTF-8
-      '';
-
-      systemPackages = with pkgs; [
-        # --- Filesystems ---
-        ntfs3g # Read/write support for NTFS partitions
-        nfs-utils # Client and utilities for mounting NFS network shares
-      ];
-    };
+    environment.systemPackages = with pkgs; [
+      # --- Filesystems ---
+      ntfs3g # Read/write support for NTFS partitions
+      nfs-utils # Client and utilities for mounting NFS network shares
+    ];
   };
 
   home.minimal = {

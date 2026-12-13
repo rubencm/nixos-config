@@ -5,18 +5,15 @@ in {
   nixos.base = {
     config,
     lib,
+    pkgs,
     ...
   }: let
     cfg = config.dev.meld;
   in {
     options.dev.meld.enable = lib.mkEnableOption "Meld (visual diff/merge tool)";
 
-    config.home-manager.users.${user.username} = {
-      lib,
-      pkgs,
-      ...
-    }:
-      lib.mkIf cfg.enable {
+    config = lib.mkIf cfg.enable {
+      home-manager.users.${user.username} = {
         home.packages = with pkgs; [
           meld # Visual diff and merge tool for files, directories, and Git branches
         ];
@@ -29,5 +26,6 @@ in {
           show-line-numbers = true;
         };
       };
+    };
   };
 }

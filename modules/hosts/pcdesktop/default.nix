@@ -95,7 +95,6 @@ in {
 
             kernelParams = [
               "quiet"
-              "splash"
               "nvidia_drm.fbdev=1"
               "nowatchdog"
               "intel_iommu=on"

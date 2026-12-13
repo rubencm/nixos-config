@@ -5,21 +5,17 @@ in {
   nixos.base = {
     config,
     lib,
+    pkgs,
     ...
   }: let
     cfg = config.chat.discord;
   in {
     options.chat.discord.enable = lib.mkEnableOption "Discord";
 
-    config.home-manager.users.${user.username} = {
-      lib,
-      pkgs,
-      ...
-    }:
-      lib.mkIf cfg.enable {
-        home.packages = with pkgs; [
-          discord # Discord messaging, voice chat, and communities app
-        ];
-      };
+    config = lib.mkIf cfg.enable {
+      home-manager.users.${user.username}.home.packages = with pkgs; [
+        discord # Discord messaging, voice chat, and communities app
+      ];
+    };
   };
 }

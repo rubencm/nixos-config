@@ -5,6 +5,7 @@ in {
   nixos.base = {
     config,
     lib,
+    pkgs,
     ...
   }: let
     cfg = config.browser.firefox;
@@ -18,12 +19,8 @@ in {
   in {
     options.browser.firefox.enable = lib.mkEnableOption "Mozilla Firefox";
 
-    config.home-manager.users.${user.username} = {
-      lib,
-      pkgs,
-      ...
-    }:
-      lib.mkIf cfg.enable {
+    config = lib.mkIf cfg.enable {
+      home-manager.users.${user.username} = {
         programs.firefox = {
           enable = true;
           nativeMessagingHosts = lib.optionals gnomeEnabled [
@@ -66,5 +63,6 @@ in {
           "d /tmp/firefox-cache 0700 - - -"
         ];
       };
+    };
   };
 }
