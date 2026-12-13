@@ -6,7 +6,7 @@
 }: let
   user = config.meta.user;
 in {
-  nixos.base = {
+  nixos.desktop = {
     config,
     lib,
     pkgs,

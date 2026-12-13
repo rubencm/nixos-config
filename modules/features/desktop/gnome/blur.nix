@@ -9,7 +9,7 @@ in {
     ...
   }: let
     cfg = config.desktop.gnome-blur;
-    stylixEnabled = config.desktop.stylix.enable;
+    stylixEnabled = config.desktop.stylix.enable or false;
     isDark = stylixEnabled && config.stylix.polarity == "dark";
     blurComponentStyle =
       if isDark
