@@ -80,6 +80,9 @@ in {
     # Route `xdg-open` through the desktop portal so AppImages and wrapped apps open links/files reliably
     xdg.portal.xdgOpenUsePortal = true;
 
+    # --- Users ---
+    users.users.${user.username}.extraGroups = ["disk"];
+
     # --- Services (XKB for Wayland/GDM and GDM with autologin) ---
     services = {
       xserver.xkb = {

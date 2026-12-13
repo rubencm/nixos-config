@@ -91,11 +91,9 @@ in {
       uid = 1000;
       description = user.fullName;
       initialPassword = lib.mkDefault "nixos"; # Change it after installing with `passwd`
-      extraGroups = [
-        "wheel"
-        "networkmanager"
-        "disk"
-      ];
+      extraGroups =
+        ["wheel"]
+        ++ lib.optional config.networking.networkmanager.enable "networkmanager";
       openssh.authorizedKeys.keys = user.sshKeys;
     };
 
