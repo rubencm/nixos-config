@@ -1,4 +1,4 @@
-# Feature `desktop/stylix/terminal`: GNOME Terminal Base16 palette and CLI contrast refinements (`btop`, `delta`, `fzf`)
+# Feature `desktop/stylix/terminal`: GNOME Terminal font sizing and CLI contrast refinements (`delta`, `fzf`)
 {config, ...}: let
   user = config.meta.user;
 in {
@@ -31,39 +31,11 @@ in {
         };
 
         dconf.settings = lib.optionalAttrs config.desktop.gnome.enable {
-          # Stylix has no built-in GNOME Terminal target; bind the default profile to the active base16 palette
-          # and Stylix's terminal monospace font size.
+          # Stylix sets the desktop monospace size to `sizes.applications`; apply `sizes.terminal` here while
+          # keeping `use-theme-colors = true` (default) so fg/bg follow the active GTK 3 theme live.
           "org/gnome/terminal/legacy/profiles:/:b1dcc9dd-5262-4d8d-a863-c897e6d979b9" = {
-            background-color = colors.base00;
-            bold-color-same-as-fg = true;
-            cursor-background-color = colors.base05;
-            cursor-colors-set = true;
-            cursor-foreground-color = colors.base00;
             font = "${config.stylix.fonts.monospace.name} ${toString config.stylix.fonts.sizes.terminal}";
-            foreground-color = colors.base05;
-            highlight-background-color = colors.base02;
-            highlight-colors-set = true;
-            highlight-foreground-color = colors.base05;
-            palette = [
-              colors.base00
-              colors.base08
-              colors.base0B
-              colors.base0A
-              colors.base0D
-              colors.base0E
-              colors.base0C
-              colors.base05
-              colors.base03
-              colors.base08
-              colors.base0B
-              colors.base0A
-              colors.base0D
-              colors.base0E
-              colors.base0C
-              colors.base07
-            ];
             use-system-font = false;
-            use-theme-colors = false;
           };
         };
       };

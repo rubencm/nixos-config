@@ -52,7 +52,7 @@ in {
     # Drop Stylix's hardcoded `@define-color accent_*` lines from GTK 4 so libadwaita 1.6+ apps
     # follow GNOME Settings' live Accent Color picker while keeping Stylix's surface/text palette.
     baseGtkCss = rawColors {
-      template = "${inputs.stylix}/modules/gtk/gtk.css.mustache";
+      template = builtins.readFile "${inputs.stylix}/modules/gtk/gtk.css.mustache";
       extension = ".css";
     };
     gtk4Css = pkgs.runCommandLocal "${rawColors.slug}-stylix-gtk4.css" {} ''
@@ -73,6 +73,9 @@ in {
           then "adw-gtk3-dark"
           else "adw-gtk3"
         );
+
+        # Let GNOME Text Editor use its built-in Adwaita light/dark scheme
+        stylix.targets.gnome-text-editor.enable = false;
 
         xdg = {
           configFile."gtk-4.0/gtk.css".source = lib.mkForce gtk4Css;
@@ -99,9 +102,7 @@ in {
             };
 
             # Match desktop icon label color (`black` vs `white`) to the light/dark NixOS wallpaper
-            "org/gnome/shell/extensions/gtk4-ding" = {
-              dark-text-in-labels = !isDark;
-            };
+            "org/gnome/shell/extensions/gtk4-ding".dark-text-in-labels = !isDark;
           };
       };
     };

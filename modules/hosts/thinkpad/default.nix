@@ -12,6 +12,9 @@
       inputs.nixos-hardware.nixosModules.common-pc-laptop-ssd
       "${inputs.nixos-hardware}/common/gpu/intel/skylake"
       {
+        # --- Desktop theme ---
+        stylix.polarity = "light";
+
         # --- Networking ---
         networking.hostName = "thinkpad";
         network.tailscale.enable = true;

@@ -13,6 +13,19 @@ in {
     ...
   }: let
     cfg = config.desktop.stylix;
+
+    # Per-polarity palette and wallpaper (override per host with `stylix.polarity = "light";`).
+    # Alternatives to try: solarized-*, catppuccin-latte/mocha, gruvbox-light/dark-medium, ayu-mirage…
+    variants = {
+      light = {
+        scheme = "${pkgs.base16-schemes}/share/themes/ayu-light.yaml";
+        wallpaper = pkgs.nixos-artwork.wallpapers.nineish.gnomeFilePath;
+      };
+      dark = {
+        scheme = "${pkgs.base16-schemes}/share/themes/nord.yaml";
+        wallpaper = pkgs.nixos-artwork.wallpapers.nineish-dark-gray.gnomeFilePath;
+      };
+    };
   in {
     # Options only; inert until `stylix.enable` is set (also auto-imports the Home Manager module)
     imports = [inputs.stylix.nixosModules.stylix];
@@ -32,17 +45,13 @@ in {
         # (gdm, gnome-session, control-center, text-editor, meld…). Keep binary-cache packages instead;
         # the user session is still themed through Home Manager (user-theme extension, GTK, dconf).
         overlays.enable = false;
+        # Keep the default black Linux boot/TTY console instead of applying a themed `base00` background
+        targets.console.enable = false;
 
         # --- Palette and wallpaper ---
-        # Alternatives to try: solarized-dark, catppuccin-mocha, gruvbox-dark-medium, nord, dracula…
-        polarity = "light";
-        base16Scheme = "${pkgs.base16-schemes}/share/themes/ayu-light.yaml";
-        image =
-          (
-            if config.stylix.polarity == "dark"
-            then pkgs.nixos-artwork.wallpapers.nineish-dark-gray
-            else pkgs.nixos-artwork.wallpapers.nineish
-          ).gnomeFilePath;
+        polarity = lib.mkDefault "dark";
+        base16Scheme = variants.${config.stylix.polarity}.scheme;
+        image = variants.${config.stylix.polarity}.wallpaper;
         imageScalingMode = "fill";
 
         # --- Fonts ---
