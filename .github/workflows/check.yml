@@ -28,9 +28,6 @@ jobs:
       - name: Check Nix lints (statix)
         run: nix run --inputs-from . nixpkgs#statix -- check .
 
-      - name: Check flake outputs
-        run: nix flake check --no-build
-
       - name: Evaluate all NixOS host configurations dynamically
         run: |
           hosts="$(nix eval --raw .#nixosConfigurations --apply 'h: builtins.concatStringsSep " " (builtins.attrNames h)')"
@@ -38,6 +35,10 @@ jobs:
             echo "==> Evaluating nixosConfigurations.${host}..."
             nix eval ".#nixosConfigurations.${host}.config.system.build.toplevel.drvPath"
           done
+
+      - name: Check flake outputs
+        # Single-threaded eval avoids a Determinate Nix parallel-eval IFD error with `base16-schemes`
+        run: nix flake check --no-build --option eval-cores 1
 
   build-vps:
     # Full build of the auto-deployed host so comin never pulls a commit that fails to build
